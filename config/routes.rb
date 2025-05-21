@@ -1,7 +1,11 @@
 Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
-  
-  get "up" => "rails/health#show", as: :rails_health_check
-  root to: "home#index"
+
+  namespace :api do
+    namespace :v1 do
+      post 'login', to: 'authentication#login'
+      resources :users, param: :_username
+    end
+  end
 end
