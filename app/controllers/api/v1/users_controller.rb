@@ -19,7 +19,10 @@ class Api::V1::UsersController < ApiController
   end
 
   def update
-    if @current_user.update(user_params)
+    role = Role.find_by(name: params["role"])
+    @current_user.role = role
+    @current_user.save!
+    if  @current_user.update(user_params)
       render json: @current_user, status: :ok
     else
       render json: { errors: @user.errors.full_messages }, status: :unprocessable_entity
@@ -45,5 +48,8 @@ class Api::V1::UsersController < ApiController
       :name, :username, :email, :password, :password_confirmation,
       :location, :age, :specialties, :city, :state, :country, :address
     )
+  rescue ActionController::ParameterMissing, ActionDispatch::Http::Parameters::ParseError => e
+    render json: { error: 'Invalid request format. Expected valid JSON.' }, status: :bad_request
   end
+
 end
