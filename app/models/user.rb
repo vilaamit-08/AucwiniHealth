@@ -7,4 +7,11 @@ class User < ApplicationRecord
             length: { minimum: 6 },
             if: -> { new_record? || !password.nil? }
     belongs_to :role
+    def self.ransackable_associations(auth_object = nil)
+      ["role"]
+    end
+
+    def self.ransackable_attributes(auth_object = nil)
+      ["id", "name", "email", "username", "created_at", "updated_at"]
+    end
 end

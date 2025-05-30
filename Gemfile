@@ -73,6 +73,7 @@ gem 'bcrypt'
 gem 'sqlite3', '~> 1.4'
 gem 'byebug'
 gem 'active_model_serializers', '~> 0.10.0'
+gem 'country_select'
 
 
 
