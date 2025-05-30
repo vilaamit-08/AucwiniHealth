@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "3.0.0"
+ruby '3.0.0'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.1.5", ">= 7.1.5.1"
@@ -9,7 +9,7 @@ gem "rails", "~> 7.1.5", ">= 7.1.5.1"
 gem "sprockets-rails"
 
 # Use sqlite3 as the database for Active Record
-gem "sqlite3", ">= 1.4"
+# gem "sqlite3", ">= 1.4"
 
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
@@ -70,3 +70,10 @@ gem 'activeadmin'
 gem "sassc-rails"
 gem 'jwt'
 gem 'bcrypt'
+gem 'sqlite3', '~> 1.4'
+gem 'byebug'
+gem 'active_model_serializers', '~> 0.10.0'
+gem 'country_select'
+
+
+
