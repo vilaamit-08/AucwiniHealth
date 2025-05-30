@@ -1,5 +1,5 @@
 ActiveAdmin.register User do
-  permit_params :name, :email, :username, :password, :password_confirmation, :role_id, :location, :age, :specialties, :city, :state, :country, :address
+  permit_params :name, :email, :username, :password, :password_confirmation, :role_id, :location, :age, :specialties, :city, :state, :country, :address, :image
   scope :all, default: true
   scope :doctors do |users|
     role = Role.find_by(name: 'doctor')
@@ -19,6 +19,13 @@ ActiveAdmin.register User do
   index do
     selectable_column
     id_column
+    column :image do |user|
+      if user.image.attached?
+        image_tag url_for(user.image), size: "50x50"
+      else
+        status_tag "No Image"
+      end
+    end
     column :name
     column :email
     column :username
@@ -29,6 +36,7 @@ ActiveAdmin.register User do
 
   form do |f|
     f.inputs do
+      f.input :image, as: :file, hint: f.object.image.attached? ? image_tag(url_for(f.object.image), size: "100x100") : content_tag(:span, "No image Yet")
       f.input :name
       f.input :username
       f.input :email
@@ -48,6 +56,13 @@ ActiveAdmin.register User do
 
   show do
     attributes_table do
+      row :image do |user|
+        if user.image.attached?
+          image_tag url_for(user.image), size: "150x150"
+        else
+          "No image"
+        end
+      end
       row :id
       row :name
       row :username
