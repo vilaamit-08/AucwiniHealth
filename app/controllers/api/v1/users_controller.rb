@@ -9,8 +9,12 @@ class Api::V1::UsersController < ApiController
   end
 
   def create
-    @user = User.new(user_params)
+    role = Role.find_by(name: params["role"])
+    @user = User.new(user_params.merge(role: role))
+
     if @user.save
+
+      UserMailer.welcome_email(@user).deliver_later
       token = JsonWebToken.encode(user_id: @user.id)
       render json: { user: @user, token: token }, status: :created
     else
