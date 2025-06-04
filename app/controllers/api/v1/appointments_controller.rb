@@ -16,6 +16,10 @@ class Api::V1::AppointmentsController < ApiController
 
     return render json: { error: 'Invalid start or end time.' }, status: :bad_request unless start_time && end_time
 
+    unless slot_within_doctor_availability?(doctor, start_time, end_time)
+      return render json: { error: 'Requested time is outside doctor availability.' }, status: :unprocessable_entity
+    end
+
     if overlapping_appointment_exists?(doctor, start_time, end_time)
       return render json: { error: 'Doctor already has an appointment during this time.' }, status: :unprocessable_entity
     end
@@ -23,11 +27,19 @@ class Api::V1::AppointmentsController < ApiController
     appointment = Appointment.new(doctor: doctor, patient: patient, start_time: start_time, end_time: end_time)
 
     if appointment.save
+      AppointmentMailer.appointment_created(Appointment.last).deliver_now
       render json: { message: 'Appointment booked successfully', appointment: AppointmentSerializer.new(appointment) }, status: :created
     else
       render json: { errors: appointment.errors.full_messages }, status: :unprocessable_entity
     end
   end
+
+  def slot_within_doctor_availability?(doctor, start_time, end_time)
+    doctor.doctor_availabilities.any? do |availability|
+      availability.start_time <= start_time && availability.end_time >= end_time
+    end
+  end
+
 
   def index
     @current_user = current_user_from_token

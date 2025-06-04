@@ -10,6 +10,7 @@ class User < ApplicationRecord
             length: { minimum: 6 },
             if: -> { new_record? || !password.nil? }
     belongs_to :role
+    has_many :doctor_availabilities, dependent: :destroy
     def self.ransackable_associations(auth_object = nil)
       ["role"]
     end

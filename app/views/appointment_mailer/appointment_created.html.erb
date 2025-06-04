@@ -1,0 +1,17 @@
+<h2>Appointment Confirmation</h2>
+<p>
+
+  Hello <%= @patient.name %> and <%= @doctor.name %>,
+</p>
+
+<p>
+  Your appointment has been successfully scheduled.
+</p>
+
+<ul>
+  <li><strong>Date:</strong> <%= @appointment.start_time.strftime("%A, %d %B %Y") %></li>
+  <li><strong>Time:</strong> <%= @appointment.start_time.strftime("%I:%M %p") %> - <%= @appointment.end_time.strftime("%I:%M %p") %></li>
+  <li><strong>Status:</strong> <%= @appointment.status.capitalize %></li>
+</ul>
+
+<p>Thank you for using our service.</p>

@@ -7,6 +7,7 @@ Rails.application.routes.draw do
       post 'login', to: 'authentication#login'
       resources :users, param: :_username
       resources :appointments, only: [:create, :index, :show, :destroy, :update]
+      resources :doctor_availabilities, only: [:create, :index]
     end
   end
 end
