@@ -9,8 +9,7 @@ class Api::V1::UsersController < ApiController
   end
 
   def create
-    role = Role.find_by(name: params["role"])
-    @user = User.new(user_params.merge(role: role))
+    @user = User.new(user_params)
 
     if @user.save
 
@@ -50,10 +49,9 @@ class Api::V1::UsersController < ApiController
   def user_params
     params.permit(
       :name, :username, :email, :password, :password_confirmation,
-      :location, :age, :specialties, :city, :state, :country, :address
+      :location, :age, :city, :state, :country, :address, :role_id, :speciality, custom_speciality: []
     )
   rescue ActionController::ParameterMissing, ActionDispatch::Http::Parameters::ParseError => e
     render json: { error: 'Invalid request format. Expected valid JSON.' }, status: :bad_request
   end
-
 end

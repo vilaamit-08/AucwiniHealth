@@ -11,9 +11,10 @@ class Api::V1::DoctorAvailabilitiesController < ApiController
     rescue ArgumentError
       return render json: { error: 'Invalid date format' }, status: :bad_request
     end
+    
     availability = doctor.doctor_availabilities.new(
       start_time: start_time,
-      end_time: end_time
+      end_time: end_time 
     )
 
     if availability.save

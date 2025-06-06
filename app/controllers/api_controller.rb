@@ -6,6 +6,7 @@ class ApiController < ActionController::API
   def not_found
     render json: { error: 'not_found' }, status: :not_found
   end
+
   def authorize_request
     token = request.headers['token']&.split(' ')&.last
 
@@ -17,12 +18,11 @@ class ApiController < ActionController::API
     @current_user = User.find_by(id: decoded[:user_id])
     return render json: { error: 'User not found' }, status: :unauthorized unless @current_user
 
-  rescue JWT::ExpiredSignature
-    render json: { error: 'Token has expired' }, status: :unauthorized
-  rescue JWT::DecodeError => e
-    render json: { error: "Token decode error: #{e.message}" }, status: :unauthorized
-  rescue => e
-    render json: { error: "Authorization error: #{e.message}" }, status: :unauthorized
+    rescue JWT::ExpiredSignature
+      render json: { error: 'Token has expired' }, status: :unauthorized
+    rescue JWT::DecodeError => e
+      render json: { error: "Token decode error: #{e.message}" }, status: :unauthorized
+    rescue => e
+      render json: { error: "Authorization error: #{e.message}" }, status: :unauthorized
   end
-
 end
