@@ -10,8 +10,198 @@
 // Active Admin's got SASS!
 @import "active_admin/mixins";
 @import "active_admin/base";
+@import "activeadmin_blaze_theme/theme";
 
 // Overriding any non-variable Sass must be done after the fact.
 // For example, to change the default status-tag color:
 //
 //   .status_tag { background: #6090DB; }
+// blaze colors
+
+// Move sidebar to the left
+#active_admin_content.with_sidebar {
+  @extend .sidebar_left;
+}
+
+// Fix CKEditor width
+body.active_admin .cke {
+  @extend .ckeditor_width_fix;
+}
+
+
+// 🌿 Global Theme Enhancement
+body.active_admin {
+  background-color: #f8f9fa; // light gray background
+
+  // Top Navbar
+  .top-bar, .main-header, .header, .site-title-bar {
+    background-color: #28a745 !important;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .top-bar a, .main-header a, .header a, .site-title-bar a {
+    color: #fff !important;
+    font-weight: bold;
+  }
+
+  // Sidebar
+  .sidebar_section {
+    background-color: white !important;
+    border-right: 1px solid #ddd;
+  }
+
+  .sidebar .current {
+    background-color: #218838 !important;
+    font-weight: bold;
+  }
+
+  // Buttons
+  .button, .btn, input[type="submit"], .action_item a, .download_links a {
+    background-color: #198754 !important; // darker green
+    border-color: #198754 !important;
+    color: #fff !important;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #146c43 !important;
+    }
+  }
+
+  // View Button
+  .view_link {
+    background-color: #6c757d !important; // muted blue-gray
+    border: none;
+    color: #fff !important;
+
+    &:hover {
+      background-color: #5a6268 !important;
+    }
+  }
+
+  // Edit Button
+  .edit_link {
+    background-color: #fd7e14 !important; // warm orange
+    border: none;
+    color: #fff !important;
+
+    &:hover {
+      background-color: #e8590c !important;
+    }
+  }
+
+  // Delete Button
+  .delete_link {
+    background-color: #e3342f !important; // strong red
+    border: none;
+    color: #fff !important;
+
+    &:hover {
+      background-color: #cc1f1a !important;
+    }
+  }
+
+  // Filters Panel
+  .filter_form {
+    background-color: white;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+
+  .filter_form input, .filter_form select {
+    border-radius: 4px;
+    padding: 5px;
+    border: 1px solid #ccc;
+  }
+
+  // Index Table
+  table.index_table {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    background-color: white;
+  }
+
+  table.index_table thead {
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+  }
+
+  // Show Page Panels
+  .panel {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+    .attributes_table {
+      th {
+        background-color: #28a745;
+        color: white;
+        font-weight: normal;
+        padding: 10px;
+      }
+
+      td {
+        background-color: #f8f9fa;
+        color: #212529;
+        padding: 10px;
+      }
+    }
+  }
+
+  // Flash messages
+  #flash_notice {
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 4px;
+  }
+
+  #flash_alert {
+    background-color: #dc3545;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 4px;
+  }
+
+  // Pagination
+  .pagination .page.current, .pagination .page:hover {
+    background-color: #28a745 !important;
+    color: #fff !important;
+  }
+
+  // Login Page
+  .login {
+    background-color: #28a745 !important;
+    color: #fff;
+  }
+
+  .login .box {
+    background-color: white;
+    border: 1px solid #28a745;
+    border-radius: 6px;
+    padding: 20px;
+  }
+
+  .login input[type="submit"] {
+    background-color: #218838;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+
+    &:hover {
+      background-color: #1e7e34;
+    }
+  }
+}
+
