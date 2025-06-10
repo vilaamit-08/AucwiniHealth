@@ -34,18 +34,11 @@ class Api::V1::AppointmentsController < ApiController
     end
   end
 
-  def slot_within_doctor_availability?(doctor, start_time, end_time)
-    doctor.doctor_availabilities.any? do |availability|
-      availability.start_time <= start_time && availability.end_time >= end_time
-    end
-  end
-
-
   def index
     @current_user = current_user_from_token
 
     appointments = Appointment
-      .includes(:doctor, :patient) # eager loading for performance
+      .includes(:doctor, :patient)
       .where("doctor_id = ? OR patient_id = ?", @current_user.id, @current_user.id)
       .order(start_time: :asc)
 
@@ -55,6 +48,36 @@ class Api::V1::AppointmentsController < ApiController
         serializer: AppointmentSerializer
       )
     }, status: :ok
+  end
+
+  def available_slots
+    # @current_user = current_user_from_token
+    doctor = User.find_by(id: params[:doctor_id])
+    date = Date.parse(params[:date]) rescue nil
+
+    return render json: { error: 'Invalid date' }, status: :bad_request unless date
+    return render json: { error: 'Doctor not found' }, status: :not_found unless doctor
+
+    if date < Date.today
+      return render json: { error: 'Cannot view available slots for past dates' }, status: :unprocessable_entity
+    end
+
+    slots = []
+    doctor.doctor_availabilities.where("DATE(start_time) = ?", date).each do |availability|
+      slot_start = availability.start_time
+      while slot_start + 30.minutes <= availability.end_time
+        slot_end = slot_start + 30.minutes
+        unless overlapping_appointment_exists?(doctor, slot_start, slot_end)
+          slots << {
+            start_time: slot_start.strftime("%H:%M"),
+            end_time: slot_end.strftime("%H:%M")
+          }
+        end
+        slot_start = slot_end
+      end
+    end
+
+    render json: { date: date, available_slots: slots }
   end
 
   private
@@ -79,5 +102,11 @@ class Api::V1::AppointmentsController < ApiController
     Appointment.where(doctor: doctor)
                .where("start_time < ? AND end_time > ?", end_time, start_time)
                .exists?
+  end
+
+  def slot_within_doctor_availability?(doctor, start_time, end_time)
+    doctor.doctor_availabilities.any? do |availability|
+      availability.start_time <= start_time && availability.end_time >= end_time
+    end
   end
 end
