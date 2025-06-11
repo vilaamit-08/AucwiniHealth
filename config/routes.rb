@@ -8,6 +8,7 @@ Rails.application.routes.draw do
       resources :users, param: :_username
       resources :appointments, only: [:create, :index, :show, :destroy, :update]
       resources :doctor_availabilities, only: [:create, :index]
+      resources :blogs
     end
   end
 end
