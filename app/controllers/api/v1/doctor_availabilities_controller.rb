@@ -50,13 +50,6 @@ class Api::V1::DoctorAvailabilitiesController < ApiController
      end
    end
 
-
-  def index
-    doctor = current_user_from_token
-    availability = doctor.doctor_availabilities
-    render json: { availability: availability, user: doctor }
-  end
-
   private
 
   def current_user_from_token
