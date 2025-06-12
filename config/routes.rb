@@ -10,6 +10,7 @@ Rails.application.routes.draw do
       resources :doctor_availabilities, only: [:create, :index]
 
     get 'appointments/available_slots', to: 'appointments#available_slots'
+      resources :blogs
     end
   end
 end
