@@ -12,12 +12,6 @@
 @import "active_admin/base";
 @import "activeadmin_blaze_theme/theme";
 
-// Overriding any non-variable Sass must be done after the fact.
-// For example, to change the default status-tag color:
-//
-//   .status_tag { background: #6090DB; }
-// blaze colors
-
 // Move sidebar to the left
 #active_admin_content.with_sidebar {
   @extend .sidebar_left;
@@ -33,7 +27,7 @@ body.active_admin .cke {
 body.active_admin {
   background-color: #f8f9fa; // light gray background
 
-  // Top Navbar
+  // ✅ Top Navbar (keep this green)
   .top-bar, .main-header, .header, .site-title-bar {
     background-color: #28a745 !important;
     color: #fff;
@@ -42,6 +36,14 @@ body.active_admin {
 
   .top-bar a, .main-header a, .header a, .site-title-bar a {
     color: #fff !important;
+    font-weight: bold;
+  }
+
+  // ✅ Override ONLY the "Health Care" box
+  .header .site_title {
+    background-color: #2C3E50 !important; // default ActiveAdmin dark gray
+    color: white !important;
+    padding: 12px 16px;
     font-weight: bold;
   }
 
@@ -58,7 +60,7 @@ body.active_admin {
 
   // Buttons
   .button, .btn, input[type="submit"], .action_item a, .download_links a {
-    background-color: #198754 !important; // darker green
+    background-color: #198754 !important;
     border-color: #198754 !important;
     color: #fff !important;
     font-weight: 500;
@@ -73,7 +75,7 @@ body.active_admin {
 
   // View Button
   .view_link {
-    background-color: #6c757d !important; // muted blue-gray
+    background-color: #6c757d !important; // blue-gray
     border: none;
     color: #fff !important;
 
@@ -84,7 +86,7 @@ body.active_admin {
 
   // Edit Button
   .edit_link {
-    background-color: #fd7e14 !important; // warm orange
+    background-color: #fd7e14 !important; // orange
     border: none;
     color: #fff !important;
 
@@ -95,7 +97,7 @@ body.active_admin {
 
   // Delete Button
   .delete_link {
-    background-color: #e3342f !important; // strong red
+    background-color: #e3342f !important; // red
     border: none;
     color: #fff !important;
 
@@ -204,4 +206,3 @@ body.active_admin {
     }
   }
 }
-
