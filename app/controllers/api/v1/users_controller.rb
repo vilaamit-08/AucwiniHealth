@@ -9,7 +9,9 @@ class Api::V1::UsersController < ApiController
   end
 
   def create
+    role = Role.find_by(name: params["role"])
     @user = User.new(user_params)
+    @user.role = role
 
     if @user.save
 

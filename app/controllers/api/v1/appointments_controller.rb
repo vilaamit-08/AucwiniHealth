@@ -5,7 +5,6 @@ class Api::V1::AppointmentsController < ApiController
   def create
     @current_user = current_user_from_token
     other_user = User.find_by(id: params[:other_user_id])
-
     return render json: { error: 'User not found.' }, status: :not_found unless other_user
 
     doctor, patient = assign_roles(@current_user, other_user)
@@ -51,33 +50,34 @@ class Api::V1::AppointmentsController < ApiController
   end
 
   def available_slots
-    # @current_user = current_user_from_token
     doctor = User.find_by(id: params[:doctor_id])
     date = Date.parse(params[:date]) rescue nil
 
     return render json: { error: 'Invalid date' }, status: :bad_request unless date
     return render json: { error: 'Doctor not found' }, status: :not_found unless doctor
-
-    if date < Date.today
-      return render json: { error: 'Cannot view available slots for past dates' }, status: :unprocessable_entity
-    end
+    return render json: { error: 'Cannot view available slots for past dates' }, status: :unprocessable_entity if date < Date.today
 
     slots = []
+
     doctor.doctor_availabilities.where("DATE(start_time) = ?", date).each do |availability|
       slot_start = availability.start_time
+
       while slot_start + 30.minutes <= availability.end_time
         slot_end = slot_start + 30.minutes
-        unless overlapping_appointment_exists?(doctor, slot_start, slot_end)
-          slots << {
-            start_time: slot_start.strftime("%H:%M"),
-            end_time: slot_end.strftime("%H:%M")
-          }
-        end
+
+        is_booked = overlapping_appointment_exists?(doctor, slot_start, slot_end)
+
+        slots << {
+          start_time: slot_start.strftime("%H:%M"),
+          end_time: slot_end.strftime("%H:%M"),
+          status: is_booked ? 'booked' : 'available'
+        }
+
         slot_start = slot_end
       end
     end
 
-    render json: { date: date, available_slots: slots }
+    render json: { date: date, slots: slots }
   end
 
   private
