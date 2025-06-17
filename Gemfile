@@ -76,3 +76,6 @@ gem 'byebug'
 gem 'active_model_serializers', '~> 0.10.0'
 gem 'country_select'
 gem 'activeadmin_blaze_theme'
+gem 'dotenv-rails'
+gem 'httparty'
+
