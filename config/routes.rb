@@ -11,8 +11,9 @@ Rails.application.routes.draw do
       get 'ai/tablet_info', to: 'ai#tablet_info'
 
 
-    get 'appointments/available_slots', to: 'appointments#available_slots'
+      get 'appointments/available_slots', to: 'appointments#available_slots'
       resources :blogs
+      post 'contact', to: 'contacts#create'
     end
   end
 end
