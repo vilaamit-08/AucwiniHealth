@@ -13,6 +13,8 @@ class User < ApplicationRecord
 
     belongs_to :role
     has_many :doctor_availabilities, dependent: :destroy
+    has_many :contacts, class_name: 'Contact'
+
     # serialize :custom_speciality, Array
 
     # enum speciality: {

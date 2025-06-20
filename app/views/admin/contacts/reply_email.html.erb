@@ -1,0 +1,17 @@
+<div style="max-width: 700px; margin: 40px auto; padding: 30px; border: 1px solid #e0e0e0; background-color: #fafafa; border-radius: 8px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+  <h2 style="text-align: center; color: #333;">Reply to <%= @contact.name %> </h2>
+  <p style="text-align: center; color: #666;">
+    You're replying to: <strong> (<%= @contact.email %>)</strong>
+  </p>
+
+  <%= form_tag reply_email_admin_contact_path(@contact), method: :post do %>
+    <div style="margin-top: 20px;">
+      <label for="reply_message" style="font-weight: bold; display: block; margin-bottom: 8px;">Your Message</label>
+      <%= text_area_tag :reply_message, '', rows: 12, style: 'width: 100%; padding: 12px; font-size: 15px; border: 1px solid #ccc; border-radius: 5px; resize: vertical;' %>
+    </div>
+
+    <div style="margin-top: 25px; text-align: right;">
+      <%= submit_tag 'Send Email', class: 'button', style: 'background-color: #2e7d32; color: white; padding: 10px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;' %>
+    </div>
+  <% end %>
+</div>
