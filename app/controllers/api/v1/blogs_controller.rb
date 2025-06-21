@@ -1,10 +1,10 @@
-class Api::V1::BlogController < ApiController
+class Api::V1::BlogsController < ApiController
 	before_action :authorize_request
 	before_action :set_blog, only: [:show, :update, :destroy]
 
 	def index
 		@blogs = Blog.all
-		render json: @blogs
+		render json: @blog, serializer: BlogSerializer
 	end
 
 	def show
@@ -12,9 +12,9 @@ class Api::V1::BlogController < ApiController
 	end
 
 	def create
-		@blog = Blog.new(blog_params)
+		@blog = Blog.new(blog_params.merge(user_id: @current_user.id))
 		if @blog.save
-			render json: @blog, status: :created
+			render json: @blog, serializer: BlogSerializer
 		else
 			render json: { errors: @blog.errors.full_messages }, status: :unprocessable_entity
 		end
@@ -22,7 +22,7 @@ class Api::V1::BlogController < ApiController
 
 	def update
 		if @blog.update(blog_params)
-			render json: @blog
+			render json: @blog, serializer: BlogSerializer
 		else
 			render json: { errors: @blog.errors.full_messages }, status: :unprocessable_entity
 		end
@@ -40,6 +40,6 @@ class Api::V1::BlogController < ApiController
 	end
 
 	def blog_params
-		params.require(:blog).permit(:title, :body, :user_id)
+		params.require(:blog).permit( :title, :body, images: [], videos: [] )
 	end
 end

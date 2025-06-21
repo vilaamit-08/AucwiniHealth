@@ -9,10 +9,8 @@ Rails.application.routes.draw do
       resources :appointments, only: [:create, :index, :destroy, :update]
       resources :doctor_availabilities, only: [:create, :index]
       get 'ai/tablet_info', to: 'ai#tablet_info'
-
-
       get 'appointments/available_slots', to: 'appointments#available_slots'
-      resources :blogs
+      resources :blogs, only: [:create, :index, :destroy, :update, :show]
       post 'contact', to: 'contacts#create'
     end
   end

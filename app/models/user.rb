@@ -3,6 +3,7 @@ class User < ApplicationRecord
     has_one_attached :image
     has_many :doctor_appointments, class_name: 'Appointment', foreign_key: 'doctor_id'
     has_many :patient_appointments, class_name: 'Appointment', foreign_key: 'patient_id'
+    has_many :blogs, dependent: :destroy
     validates :email, presence: true, uniqueness: true
     validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
     validates :username, presence: true, uniqueness: true
