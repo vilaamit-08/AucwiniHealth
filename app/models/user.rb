@@ -14,6 +14,7 @@ class User < ApplicationRecord
     belongs_to :role
     has_many :doctor_availabilities, dependent: :destroy
     has_many :contacts, class_name: 'Contact'
+    has_many :payments, class_name: 'Payment' , dependent: :nullify
 
     # serialize :custom_speciality, Array
 

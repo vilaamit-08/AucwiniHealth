@@ -78,4 +78,4 @@ gem 'country_select'
 gem 'activeadmin_blaze_theme'
 gem 'dotenv-rails'
 gem 'httparty'
-
+gem 'razorpay'
