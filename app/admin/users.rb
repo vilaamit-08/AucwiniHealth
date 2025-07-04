@@ -88,9 +88,9 @@ ActiveAdmin.register User do
         column :end_time
         column :created_at
         column :updated_at
-        column "Actions" do |appointment|
-          link_to "View", admin_appointment_path(appointment)
-        end
+        # column "Actions" do |appointment|
+        #   link_to "View", admin_appointment_path(appointment)
+        # end
       end
     end
   end
